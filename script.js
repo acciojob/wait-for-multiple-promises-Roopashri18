@@ -1,14 +1,11 @@
-//your JS code here. If required.
 const output = document.getElementById("output");
 
-// Display loading message initially
 output.innerHTML = `
     <tr>
         <td colspan="2">Loading...</td>
     </tr>
 `;
 
-// Function to create a promise with random delay
 function createPromise() {
     return new Promise((resolve) => {
         const startTime = performance.now();
@@ -22,25 +19,18 @@ function createPromise() {
     });
 }
 
-// Start measuring total time
-const totalStartTime = performance.now();
-
-// Create three promises
 const promise1 = createPromise();
 const promise2 = createPromise();
 const promise3 = createPromise();
 
-// Wait for all promises to resolve
 Promise.all([promise1, promise2, promise3])
     .then((results) => {
 
-        // Calculate total time
-        const totalTime = (performance.now() - totalStartTime) / 1000;
+        // Find the longest promise time
+        const totalTime = Math.max(...results);
 
-        // Remove loading message
         output.innerHTML = "";
 
-        // Display individual promise results
         results.forEach((time, index) => {
             const row = document.createElement("tr");
 
@@ -52,7 +42,6 @@ Promise.all([promise1, promise2, promise3])
             output.appendChild(row);
         });
 
-        // Display total time
         const totalRow = document.createElement("tr");
 
         totalRow.innerHTML = `
